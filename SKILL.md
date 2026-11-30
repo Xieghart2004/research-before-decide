@@ -16,7 +16,7 @@ Run it when both hold:
 Skip it for:
 - Small edits, typos, renames.
 - Bugs with a known cause.
-- Questions a user rule (CLAUDE.md, AGENTS.md, memory) already answers.
+- Questions a user rule (CLAUDE.md, AGENTS.md, GEMINI.md, memory) already answers, unless the user asks or the rule looks costly for this case. Then run it and apply Step 5.
 
 ## Step 1: check saved research first
 
@@ -25,11 +25,13 @@ Skip it for:
 
 ## Step 2: search with a subagent
 
-Send the search to a Sonnet-level subagent: `sonnet-worker` if that agent exists, else `general-purpose` with `model: "sonnet"`. The main session does not search itself. Do not use Haiku here: it judges source quality poorly.
+If the agent can start subagents, send the search to a mid-tier one so the main session keeps only the report. Do not use the smallest model tier: it judges source quality poorly. In Claude Code: `sonnet-worker` if that agent exists, else `general-purpose` with `model: "sonnet"`.
+
+If subagents are not available (other agents, or inside a subagent), run the same steps yourself in the main session.
 
 For a very large decision (core architecture, business direction), offer a multi-agent deep-research skill instead, if one is installed. Ask the user first, because it costs much more.
 
-The brief to the subagent contains:
+The brief to the subagent (or your own checklist) contains:
 - The exact decision and the options.
 - The context that matters (stack, scale, audience, constraints).
 - The query, source, quote and budget rules below.
@@ -58,11 +60,11 @@ Do not count:
 
 Trace each claim to its original source. Prefer the official doc or maintainer over a blog that repeats it.
 
-Default minimum: 3 independent sources (not copying each other), each with URL and date. For fast-moving tech, prefer sources under 3 years old.
+Default minimum: 3 independent sources (not copying each other), each with URL and date. For official docs with no date, write "undated (living doc)". For fast-moving tech, prefer sources under 3 years old.
 
 ### Quote rule
 
-Each claim carries one short verbatim sentence from its source. A working link does not prove the page supports the claim, so the quote is required.
+Each claim carries one short verbatim sentence from its source and the source URL. A working link does not prove the page supports the claim, so the quote is required. A claim seen only in a search-result snippet, on a page you did not open, is `[unverified]`.
 
 ### Budget
 
@@ -73,7 +75,7 @@ Defaults, adjust when the decision is bigger or smaller:
 
 ## Step 3: verify the quotes
 
-Before reporting, re-open each cited page (a second, cheap fetch subagent is fine) and confirm the quoted sentence is on it and supports the claim.
+Before reporting, re-open each cited page (a second, cheap fetch subagent is fine, or do it yourself) and confirm the quoted sentence is on it and supports the claim.
 - Confirmed: tag `[from sources]`.
 - Page fails or quote missing: tag `[unverified]`.
 
@@ -87,9 +89,12 @@ Where they disagree: <points, or "none found">
 How our case differs: <stack, scale, audience, constraints>
 Recommendation: <choice>
 Rejected options: <option: reason>
+Sources:
+- <title> | <URL> | <date or "undated (living doc)"> | "<verbatim quote>"
 ```
 
-- Tag every claim `[from sources]`, `[unverified]` or `[AI view]`.
+- Tag every claim `[from sources]`, `[unverified]` or `[AI view]`, in every section, including "Where they disagree" and "Rejected options".
+- No URL in the Sources list, no `[from sources]` tag. A paraphrase without a quote is `[unverified]`.
 
 ## Step 5: conflicts with user rules
 
