@@ -60,7 +60,7 @@ Do not count:
 
 Trace each claim to its original source. Prefer the official doc or maintainer over a blog that repeats it.
 
-Default minimum: 3 independent sources (not copying each other), each with URL and date. For official docs with no date, write "undated (living doc)". For fast-moving tech, prefer sources under 3 years old.
+Default minimum: 3 independent sources (not copying each other), each with URL and date. For official technical docs or specs with no date, write "undated (living doc)". Vendor pricing, sign-up or marketing pages do not get this label. For fast-moving tech, prefer sources under 3 years old.
 
 ### Quote rule
 

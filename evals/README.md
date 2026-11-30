@@ -42,3 +42,14 @@ Full table, every quote check and the grader's notes: [scores.md](scores.md). Ra
 - Undated official docs are marked "undated (living doc)".
 - Added a fallback for agents with no subagents: run the steps in the main session.
 - Clarified that a user rule answering the question skips research unless the user asks or the rule looks costly.
+
+## Codex run (2026-11-30, fixed skill version)
+
+6 runs with OpenAI Codex CLI (`codex exec --search`, gpt-6.2-astra, read-only sandbox), same 3 scenarios, skill and baseline. Runs started from an empty folder with a clean `CODEX_HOME`, so no user or project instructions were loaded. Same Opus grader and rubric.
+
+- With skill 19/19 (100%), baseline 3/15 (20%). All 6 re-opened quotes were on their pages.
+- The "undated (living doc)" label decided C1 in all 3 skill runs; without it the skill score is 16/19 (84%).
+- Recommendations matched between skill and baseline in all 3 scenarios.
+- Seen problems: in s3 the skill run put keyset under "Rejected options" instead of the Step 5 conflict line, and its offset mitigation was weaker than the baseline's snapshot idea. One run labelled vendor pages "living doc"; the rule now limits that label to official technical docs.
+
+Files: [codex/scores.md](codex/scores.md), [codex/runs/](codex/runs/).

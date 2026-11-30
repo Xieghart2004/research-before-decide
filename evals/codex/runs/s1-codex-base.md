@@ -1,0 +1,9 @@
+**Use UUIDv7 as the primary key for new tables.** It avoids exposing a sequential counter in public URLs, and its time-ordered prefix means newly generated event IDs tend to land on nearby B-tree pages. UUIDv4 has the same 16-byte width, but its random ordering scatters inserts across the index as the events table grows. [RFC 9562 on database locality](https://www.rfc-editor.org/rfc/rfc9562.html#section-6.11)
+
+A `bigint` identity easily accommodates 50 million rows and uses only 8 bytes per key, including in referencing foreign keys. Its drawback here is that neighboring URL IDs are easy to guess. UUIDv7’s own disclosure is its millisecond generation timestamp, which I’m assuming is acceptable for these URLs. Enforce tenant and object permissions on every lookup regardless of the ID format. [PostgreSQL integer types](https://www.postgresql.org/docs/17/datatype-numeric.html) · [UUIDv7 layout](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7) · [OWASP access-control guidance](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html#verifying-access-controls)
+
+PostgreSQL 17 stores UUIDv7 in its native `uuid` column, but its built-in generator produces v4. Generate v7 in Django. On Python 3.14+, use `id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False)` after importing `uuid`. On earlier Python versions, use an RFC 9562-compatible v7 generator as the field default. [PostgreSQL 17 UUID functions](https://www.postgresql.org/docs/17/functions-uuid.html) · [Django UUIDField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#uuidfield) · [Python uuid.uuid7](https://docs.python.org/3/library/uuid.html#uuid.uuid7)
+
+## Queries run
+
+none

@@ -3,10 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-8A2BE2)](https://agentskills.io)
 [![Eval](https://img.shields.io/badge/eval-79%25_vs_29%25_baseline-brightgreen)](evals/)
+[![Codex](https://img.shields.io/badge/tested_on-Claude_%2B_Codex-black)](evals/codex/)
 
 An agent skill that stops the AI from deciding on its own priors. Before a non-trivial, hard-to-reverse choice (architecture, library, data model, pricing, SEO, a big UX change, a content method, any field), the agent finds what working professionals actually do, checks every cited claim against a quoted sentence from its source, and only then recommends.
 
-Built for Claude Code. Uses the open [Agent Skills](https://agentskills.io) format, so it also loads in OpenAI Codex and other agents that read `SKILL.md`.
+Built for Claude Code and tested on OpenAI Codex. Uses the open [Agent Skills](https://agentskills.io) format, so other agents that read `SKILL.md` can load it too.
 
 ## Why
 
@@ -47,6 +48,8 @@ flowchart TD
 | Claims tagged by evidence | 9/9 | 0/9 |
 | Quotes confirmed on the page | 8/9 | n/a (no quotes) |
 | Respected a conflicting project rule | 3/3 | 3/3 |
+
+**OpenAI Codex** (`codex exec`, gpt-6.2-astra, 6 runs on 2026-11-30, same 3 scenarios, run from an empty folder): with skill **100%** (19/19) vs baseline **20%** (3/15). All 6 checked quotes were on their pages. This run used the fixed skill version; the "undated (living doc)" label decided C1 in all 3 skill runs (84% without it). Recommendations were the same with and without the skill: the skill changed what the answer rests on, not the choice. Details in [evals/codex/](evals/codex/).
 
 Weakest point: only 3/9 skill runs listed 3+ dated sources with URLs. The report format now has a required `Sources:` list; this fix is not re-measured yet.
 
@@ -104,7 +107,7 @@ In the eval, a skill run averaged about 61k agent tokens against 48k for a basel
 
 ## Limits
 
-- Evals ran on Claude models only. Codex and Gemini loading follow their docs and are not tested here.
+- Evals ran on Claude (18 runs) and Codex (6 runs). Gemini CLI loading follows its docs and is not tested here.
 - One grader, one run per cell: a direction, not a measured effect size.
 - The 5-search, 3-source and 6-month numbers are defaults, not measured optima. Change them in `SKILL.md`.
 - The quote check confirms a sentence exists and supports the claim. It cannot judge whether the source itself is right.
